@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esport Manager — Academy</title>
+<style>
+:root{--bg:#0b0e14;--panel:#141a24;--panel2:#1b2330;--line:#293446;--text:#edf2fa;--muted:#91a0b5;--yellow:#f2c230;--green:#57d69a;--red:#ff6b75}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#263246 0,#0b0e14 48%);color:var(--text);font:15px/1.45 Arial,sans-serif}
+header{padding:22px max(18px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0b0e14dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:900;letter-spacing:2px;font-size:21px}.logo span{color:var(--yellow)}.wallet{color:var(--yellow);font-weight:bold}
+main{max-width:1180px;margin:26px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.eyebrow{color:var(--yellow);font-size:11px;font-weight:bold;letter-spacing:2px}.hero h1{font-size:30px;margin:5px 0}.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab,button,select{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px;cursor:pointer}.tab.active{background:var(--yellow);color:#171717;border-color:var(--yellow);font-weight:bold}button.primary{background:var(--yellow);color:#171717;border-color:var(--yellow);font-weight:bold}button:hover,.tab:hover{filter:brightness(1.13)}button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#171f2b,#111720);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 12px 30px #0003}.panel h2{margin:0 0 15px;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:4px}
+.roster{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.player{background:#101620;border:1px solid var(--line);border-radius:12px;padding:12px 9px;min-width:0}.avatar{height:118px;border-radius:9px;background:linear-gradient(135deg,#303e53,#17202d);display:grid;place-items:center;font-size:24px;font-weight:900;color:var(--yellow);margin-bottom:10px;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;object-position:top}.skills{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0}.skills span{font-size:10px;color:#c5d0df;background:#1a2432;padding:4px;border-radius:5px}.nick{color:var(--yellow);font-size:11px!important;letter-spacing:.5px}.player b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player small{color:var(--muted);font-size:11px}.rating{color:var(--yellow);font-weight:bold;margin:8px 0}.player select{width:100%;padding:7px 4px;font-size:11px}.upgradeBox{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:11px}.upgradeRow{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:7px}.upgradeRow button{padding:5px 7px;font-size:10px;margin-left:3px}.priceHint{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progress{height:7px;background:#293344;border-radius:9px;overflow:hidden;margin:8px 0 13px}.progress i{display:block;height:100%;background:var(--yellow)}
+.list{display:grid;gap:9px}.listitem{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#101620;border:1px solid var(--line);border-radius:10px;padding:11px}.listitem .name{font-weight:bold}.listitem small{display:block;color:var(--muted)}.pill{font-size:11px;padding:4px 7px;border-radius:20px;background:#273345;color:#cbd6e5}.good{color:var(--green)}.bad{color:var(--red)}
+.log{max-height:210px;overflow:auto;color:var(--muted);font-size:13px}.log div{padding:7px 0;border-bottom:1px solid #253041}
+.notice{border:1px solid #5b4b1e;background:#292313;color:#f5dc8c;padding:11px;border-radius:10px;margin-bottom:14px;font-size:13px}
+.hidden{display:none}.section{margin-top:18px}.footer{color:#65758a;text-align:center;padding:35px 0;font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.roster{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="logo">ESPORT <span>MANAGER</span></div><div class="wallet" id="moneyTop">₽ 1 000 000</div></header>
+<main>
+ <div class="hero"><div><div class="eyebrow">BROWSER MANAGER • SEASON 1</div><h1 id="clubName">NAVI Academy</h1><div class="muted">Собери состав. Улучшай игроков за деньги. Побеждай.</div></div><button class="primary" onclick="playMatch()">▶ Провести матч</button></div>
+ <div class="stats">
+  <div class="stat"><small>Рейтинг команды</small><strong id="teamRating">—</strong></div>
+  <div class="stat"><small>Победы</small><strong id="wins">0</strong></div>
+  <div class="stat"><small>Поражения</small><strong id="losses">0</strong></div>
+  <div class="stat"><small>Деньги</small><strong id="money">₽1.0M</strong></div>
+ </div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="team">Состав</button><button class="tab" data-tab="market">Трансферы</button><button class="tab" data-tab="matches">Матчи</button>
+ </nav>
+ <section id="team" class="tabpage">
+  <div class="grid">
+   <div class="panel"><div class="row"><h2>Основной состав</h2><span class="pill">5 игроков</span></div><div class="notice">Назначь каждому игроку уникальную роль. Для матча нужны все пять ролей.</div><div class="roster" id="roster"></div>
+    <div class="section"><div class="row"><b>Синергия команды</b><b id="synergy">—</b></div><div class="progress"><i id="synergyBar" style="width:0%"></i></div></div>
+   </div>
+   <div class="panel"><h2>Обзор клуба</h2><div class="list">
+    <div class="listitem"><div>Лига<small>Начальный дивизион</small></div><span class="pill">Tier 4</span></div>
+    <div class="listitem"><div>Следующая цель<small>Набрать форму и сыгранность</small></div><span class="pill">Топ-1</span></div>
+    <div class="listitem"><div>Стадион<small>Домашняя арена</small></div><span class="pill">Academy Arena</span></div>
+   </div><div class="section"><h2>Последние события</h2><div class="log" id="log"><div>Команда создана. Удачи в сезоне!</div></div></div></div>
+  </div>
+ </section>
+ <section id="market" class="tabpage hidden"><div class="panel"><div class="row"><h2>Трансферный рынок</h2><span class="muted">Покупай игроков в команду</span></div><div class="list" id="marketList"></div></div></section>
+ <section id="matches" class="tabpage hidden"><div class="panel"><h2>История матчей</h2><div id="matchHistory" class="list"><div class="muted">Матчей пока нет. Проведи первую игру!</div></div></div></section>
+ <div class="footer">Esport Manager Academy • Первая версия прототипа</div>
+</main>
+<script>
+const roles=["Снайпер","Капитан","Рифлер","Саппорт","Люркер"];
+const photos={
+ s1mple:"https://upload.wikimedia.org/wikipedia/commons/7/70/Oleksandr_s1mple_Kostyliev_%28cropped%29.jpg",
+ donk:"https://upload.wikimedia.org/wikipedia/commons/f/fe/Team_spirit_19.01.202531303_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_%28cropped%29.jpg",
+ m0NESY:"https://upload.wikimedia.org/wikipedia/commons/a/a6/M0nesy.png",
+ NiKo:"https://upload.wikimedia.org/wikipedia/commons/5/51/NiKo_2022.png"
+};
+const randomPartsA=["Shadow","Frost","Rapid","Silent","Lucky","Neon","Storm","Vortex","Ghost","Pixel","Blaze","Nova","Toxic","Turbo","Cyber"];
+const randomPartsB=["Aim","Wolf","Fox","One","Rush","Core","Byte","Clutch","Flash","Zero","Peak","Wave","King","Skill","Ace"];
+const usedNicks=new Set(["S1mple","Boombl4","OOO","Kekeshka","Krospa","deko","NiKo","m0NESY","donk"]);
+function randomNick(){
+ let nick;
+ do{nick=randomPartsA[Math.floor(Math.random()*randomPartsA.length)]+randomPartsB[Math.floor(Math.random()*randomPartsB.length)]+Math.floor(10+Math.random()*90)}
+ while(usedNicks.has(nick));
+ usedNicks.add(nick);return nick;
+}
+let players=[
+{id:1,name:"S1mple",nick:"S1mple",photo:photos.s1mple,role:"Снайпер",aim:2890,brain:2820,teamplay:2580,map:2750,cost:0,upgradeTens:{aim:0,brain:0,teamplay:0,map:0}},
+{id:2,name:"Boombl4",nick:"Boombl4",role:"Капитан",aim:2410,brain:2690,teamplay:2870,map:2740,cost:0,upgradeTens:{aim:0,brain:0,teamplay:0,map:0}},
+{id:3,name:"OOO",nick:"OOO",role:"Рифлер",aim:2480,brain:2350,teamplay:2310,map:2390,cost:0,upgradeTens:{aim:0,brain:0,teamplay:0,map:0}},
+{id:4,name:"Kekeshka",nick:"Kekeshka",role:"Саппорт",aim:2310,brain:2440,teamplay:2710,map:2490,cost:0,upgradeTens:{aim:0,brain:0,teamplay:0,map:0}},
+{id:5,name:"Krospa",nick:"Krospa",role:"Люркер",aim:2590,brain:2670,teamplay:2380,map:2640,cost:0,upgradeTens:{aim:0,brain:0,teamplay:0,map:0}}
+];
+let market=[
+{name:"deko",nick:"deko",photo:"",role:"Снайпер",aim:2820,brain:2630,teamplay:2380,map:2590,cost:780000},
+{name:"NiKo",nick:"NiKo",photo:photos.NiKo,role:"Рифлер",aim:2920,brain:2790,teamplay:2650,map:2820,cost:950000},
+{name:"m0NESY",nick:"m0NESY",photo:photos.m0NESY,role:"Снайпер",aim:2940,brain:2840,teamplay:2670,map:2810,cost:980000},
+{name:"donk",nick:"donk",photo:photos.donk,role:"Рифлер",aim:2970,brain:2710,teamplay:2690,map:2780,cost:990000},
+...Array.from({length:5},(_,i)=>({name:"Игрок академии",nick:randomNick(),role:roles[i],aim:1400+Math.floor(Math.random()*900),brain:1300+Math.floor(Math.random()*1000),teamplay:1300+Math.floor(Math.random()*1000),map:1200+Math.floor(Math.random()*1000),cost:180000+Math.floor(Math.random()*250000)}))
+];
+let money=1000000,wins=0,losses=0,matchNo=0;
+const avg=p=>Math.round((p.aim+p.brain+p.teamplay+p.map)/4);
+const fmt=n=>"₽"+n.toLocaleString("ru-RU");
+function teamRating(){return Math.round(players.reduce((s,p)=>s+avg(p),0)/players.length)}
+function synergy(){let assigned=new Set(players.map(p=>p.role));return Math.round(assigned.size/5*100)}
+function face(p){return p.photo?`<img src="${p.photo}" alt="${p.name}" onerror="this.parentElement.textContent='${p.name.slice(0,2).toUpperCase()}'">`:p.name.slice(0,2).toUpperCase()}
+function skillLine(p){return `<div class="skills"><span>AIM ${p.aim}</span><span>INT ${p.brain}</span><span>TEAM ${p.teamplay}</span><span>MAP ${p.map}</span></div>`}
+function render(){
+ document.getElementById("moneyTop").textContent=fmt(money);document.getElementById("money").textContent=(money/1000000).toFixed(2)+"M";
+ document.getElementById("teamRating").textContent=teamRating();document.getElementById("wins").textContent=wins;document.getElementById("losses").textContent=losses;
+ document.getElementById("synergy").textContent=synergy()+"%";document.getElementById("synergyBar").style.width=synergy()+"%";
+ document.getElementById("roster").innerHTML=players.map(p=>`<div class="player"><div class="avatar">${face(p)}</div><b>${p.name}</b><small class="nick">${p.nick}</small><small>${p.role}</small><div class="rating">★ ${avg(p)} / 3000</div>${skillLine(p)}<select onchange="changeRole(${p.id},this.value)">${roles.map(r=>`<option ${r===p.role?'selected':''}>${r}</option>`).join("")}</select><div class="upgradeBox"><b>Прокачка навыков</b>${["aim","brain","teamplay","map"].map(k=>`<div class="upgradeRow"><span>${k.toUpperCase()}: ${p[k]}</span><div><button onclick="upgrade(${p.id},'${k}',1)" ${money<upgradeCost(p,k,1)||p[k]>=3000?'disabled':''}>+1</button><button onclick="upgrade(${p.id},'${k}',10)" ${money<upgradeCost(p,k,10)||p[k]>2990?'disabled':''}>+10</button></div></div><small class="priceHint">+1: ${fmt(upgradeCost(p,k,1))} · +10: ${fmt(upgradeCost(p,k,10))}</small>`).join("")}</div></div>`).join("");
+ document.getElementById("marketList").innerHTML=market.map((p,i)=>`<div class="listitem"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div class="avatar" style="width:55px;height:65px;flex-shrink:0;margin:0">${face(p)}</div><div><span class="name">${p.name}</span><small class="nick">${p.nick}</small><small>${p.role} • Рейтинг ${avg(p)} / 3000</small>${skillLine(p)}</div></div><div class="row"><b>${fmt(p.cost)}</b><button onclick="buy(${i})" ${players.length>=5||money<p.cost?'disabled':''}>Купить</button></div></div>`).join("");
+
+}
+function log(msg){let el=document.getElementById("log");el.innerHTML=`<div>${msg}</div>`+el.innerHTML}
+function changeRole(id,role){let p=players.find(x=>x.id===id);p.role=role;render();log(`${p.name} теперь играет роль: ${role}.`)}
+function buy(i){if(players.length>=5||money<market[i].cost)return;let p={...market[i],id:Date.now(),upgradeTens:{aim:0,brain:0,teamplay:0,map:0}};money-=p.cost;players.push(p);market.splice(i,1);render();log(`Подписан игрок ${p.name} (${p.nick}).`)}
+function upgradeCost(p,key,amount){
+ let stages=(p.upgradeTens&&p.upgradeTens[key])||0;
+ let base=amount===1?50000:200000;
+ return Math.round(base*Math.pow(1.05,stages));
+}
+function upgrade(id,key,amount){
+ let p=players.find(x=>x.id===id);
+ if(!p)return;
+ if(!p.upgradeTens)p.upgradeTens={aim:0,brain:0,teamplay:0,map:0};
+ if(p[key]+amount>3000)return;
+ let price=upgradeCost(p,key,amount);
+ if(money<price)return;
+ money-=price;
+ p[key]+=amount;
+ if(amount===10)p.upgradeTens[key]=(p.upgradeTens[key]||0)+1;
+ render();
+ log(`${p.name}: ${key.toUpperCase()} +${amount} за ${fmt(price)}.`);
+}
+function playMatch(){
+ if(players.length!==5){alert("Для матча нужно ровно 5 игроков.");return}
+ let assigned=new Set(players.map(p=>p.role));if(assigned.size<5){alert("Назначь всем игрокам разные роли, чтобы закрыть все 5 ролей.");return}
+ matchNo++;let power=teamRating()+Math.random()*180-90;let enemy=2100+Math.random()*850;let won=power>=enemy;
+ if(won){wins++;money+=90000}else{losses++;money+=35000}
+ let score=won?"ПОБЕДА":"ПОРАЖЕНИЕ";let msg=`Матч #${matchNo}: ${score} — ${Math.round(power)} : ${Math.round(enemy)}. ${won?"+₽90 000":"+₽35 000"}`;
+ let hist=document.getElementById("matchHistory");if(matchNo===1)hist.innerHTML="";hist.innerHTML=`<div class="listitem"><div><b>${score}</b><small>${msg}</small></div><span class="pill">${won?"W":"L"}</span></div>`+hist.innerHTML;
+ render();log(msg);
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".tabpage").forEach(x=>x.classList.add("hidden"));document.getElementById(b.dataset.tab).classList.remove("hidden")}));
+render();
+</script>
+</body></html>
