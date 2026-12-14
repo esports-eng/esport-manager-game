@@ -86,7 +86,13 @@ main{max-width:1180px;margin:26px auto;padding:0 18px}.hero{display:flex;justify
  <div class="footer">Esport Manager Academy • Версия с наймом новичков</div>
 </main>
 <script>
-const roles=["Снайпер","Капитан","Рифлер","Саппорт","Люркер"];
+const SUPABASE_URL = https://qdmcwvuojxluxhqnpkgf.supabase.co/rest/v1/
+const SUPABASE_KEY = sb_publishable_F9jH5STAasIv8Ls35mCzVQ_BbiRAIPo
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);const roles=["Снайпер","Капитан","Рифлер","Саппорт","Люркер"];
 const photos={
  s1mple:"https://upload.wikimedia.org/wikipedia/commons/7/70/Oleksandr_s1mple_Kostyliev_%28cropped%29.jpg",
  donk:"https://upload.wikimedia.org/wikipedia/commons/f/fe/Team_spirit_19.01.202531303_%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F_%28cropped%29.jpg",
